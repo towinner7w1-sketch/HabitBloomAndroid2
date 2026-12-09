@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark palette: same resource names, values tuned for a dark background. -->
+<resources>
+    <color name="hb_bg">#0F1411</color>
+    <color name="hb_card">#1A211C</color>
+    <color name="hb_rest">#171D19</color>
+    <color name="hb_ink">#E7EFE9</color>
+    <color name="hb_muted">#9BAA9F</color>
+    <color name="hb_green">#6BCB9A</color>
+    <color name="hb_green_dark">#A9E3C2</color>
+    <color name="hb_green_soft">#1E3327</color>
+    <color name="hb_green_line">#2E4A38</color>
+    <color name="hb_bar_bg">#243028</color>
+    <color name="hb_chip_bg">#202721</color>
+    <color name="hb_track">#1C231D</color>
+    <color name="hb_heat_full">#2F6B49</color>
+    <color name="hb_heat_part">#1F3A2A</color>
+    <color name="hb_sat">#7FA6CC</color>
+    <color name="hb_sun">#D08C82</color>
+    <color name="hb_future_text">#5C6A60</color>
+    <color name="hb_on_accent">#0F1411</color>
+
+    <color name="hb_widget_bg">#1A211C</color>
+    <color name="hb_widget_stroke">#2E4A38</color>
+    <color name="hb_widget_done">#23402D</color>
+    <color name="hb_widget_text">#DCE8DF</color>
+    <color name="hb_widget_done_text">#8A9A92</color>
+    <color name="hb_widget_title">#E7EFE9</color>
+    <color name="hb_widget_progress">#6BCB9A</color>
+
+    <color name="hb_accent0">#5FC08C</color>
+    <color name="hb_accent1">#6BA6E8</color>
+    <color name="hb_accent2">#E8905F</color>
+    <color name="hb_accent3">#B78BF0</color>
+    <color name="hb_accent4">#E77A96</color>
+    <color name="hb_accent5">#3FC3C2</color>
+    <color name="hb_accent6">#D6B23F</color>
+    <color name="hb_accent7">#8A9AA8</color>
+</resources>

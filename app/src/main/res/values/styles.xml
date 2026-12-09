@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light theme. The night flavour of the same style lives in values-night/styles.xml and only
+         changes the parent (dark Material) - Android switches it automatically when the system is
+         in dark mode, without any AndroidX/AppCompat dependency. -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/hb_bg</item>
+        <item name="android:colorBackground">@color/hb_bg</item>
+        <item name="android:statusBarColor">@color/hb_bg</item>
+        <item name="android:navigationBarColor">@color/hb_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">@color/hb_green</item>
+        <item name="android:colorPrimary">@color/hb_green</item>
+    </style>
+</resources>
