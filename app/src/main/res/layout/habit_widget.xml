@@ -1,9 +1,109 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="10dp" android:background="#FFF7F2" android:layout_width="match_parent" android:layout_height="match_parent">
- <TextView android:id="@+id/widget_title" android:text="오늘의 습관 ✿" android:textColor="#26352F" android:textStyle="bold" android:textSize="15sp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
- <TextView android:id="@+id/w0" android:textColor="#52645B" android:textSize="12sp" android:paddingTop="4dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
- <TextView android:id="@+id/w1" android:textColor="#52645B" android:textSize="12sp" android:paddingTop="4dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
- <TextView android:id="@+id/w2" android:textColor="#52645B" android:textSize="12sp" android:paddingTop="4dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
- <TextView android:id="@+id/w3" android:textColor="#52645B" android:textSize="12sp" android:paddingTop="4dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
- <TextView android:id="@+id/w4" android:textColor="#52645B" android:textSize="12sp" android:paddingTop="4dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
- <TextView android:id="@+id/widget_progress" android:text="0% 완료" android:textColor="#27845C" android:textStyle="bold" android:textSize="12sp" android:layout_marginTop="5dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@drawable/widget_bg">
+
+    <LinearLayout
+        android:id="@+id/widget_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="오늘의 습관 ✿"
+            android:textColor="#26352F"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0% · 0/0"
+            android:textColor="#27845C"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/widget_bar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_marginTop="8dp"
+        android:max="100"
+        android:progress="0" />
+
+    <TextView
+        android:id="@+id/w0"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:padding="6dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#3E524A"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/w1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:padding="6dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#3E524A"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/w2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:padding="6dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#3E524A"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/w3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:padding="6dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#3E524A"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/w4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:padding="6dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#3E524A"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/widget_footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="end"
+        android:text="탭해서 앱 열기"
+        android:textColor="#8A9A92"
+        android:textSize="10sp" />
 </LinearLayout>
