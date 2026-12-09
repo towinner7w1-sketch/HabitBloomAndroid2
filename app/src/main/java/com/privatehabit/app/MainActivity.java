@@ -390,7 +390,8 @@ public class MainActivity extends Activity {
         ScrollView sc = new ScrollView(this);
         sc.setFillViewport(true);
         sc.setBackgroundColor(BG);
-        sc.setClipToPadding(false);
+        // 인셋만큼 준 여백 밖으로 내용이 흘러나와 상태바와 겹치지 않도록 클립한다.
+        sc.setClipToPadding(true);
         sc.setPadding(dp(18), dp(10), dp(18), dp(24));
 
         LinearLayout page = new LinearLayout(this);
