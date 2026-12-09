@@ -1,5 +1,11 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="180dp" android:minHeight="110dp"
-    android:updatePeriodMillis="1800000"
+    android:description="@string/widget_description"
     android:initialLayout="@layout/habit_widget"
-    android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="140dp"
+    android:minResizeHeight="80dp"
+    android:previewLayout="@layout/habit_widget"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />
