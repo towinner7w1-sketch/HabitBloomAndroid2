@@ -118,9 +118,10 @@ public class MainActivity extends Activity {
         shown = Calendar.getInstance();
         // 재부팅·업데이트·앱 재실행 어느 경우에도 알림이 살아 있도록 매번 정리 후 재등록한다.
         HabitStore.rescheduleAll(this);
-        styleWindow();
         readIntent(getIntent());
         askNotificationPermission();
+        // 창 스타일은 draw() 안에서 setContentView 로 DecorView 가 만들어진 뒤에 적용한다.
+        // (onCreate 초반에는 PhoneWindow.mDecor 가 null 이라 getInsetsController() 가 NPE)
         draw();
     }
 
@@ -219,6 +220,15 @@ public class MainActivity extends Activity {
 
     void styleWindow() {
         Window w = getWindow();
+        if (w == null) return;
+        // PhoneWindow.mDecor 는 setContentView 전까지 null 이고, 그 상태에서
+        // getInsetsController() 를 부르면 NPE 가 난다. 먼저 getDecorView() 로 DecorView 를
+        // 확보해 두고, 확보하지 못하면 창 장식에 손대지 않고 돌아간다.
+        View decor = null;
+        try {
+            decor = w.getDecorView();
+        } catch (Exception ignored) {
+        }
         try {
             w.setBackgroundDrawable(new ColorDrawable(BG));
         } catch (Exception ignored) {
@@ -230,14 +240,17 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 30) {
             // Android 15(targetSdk 35)는 엣지투엣지를 강제하므로 직접 인셋을 처리한다.
             w.setDecorFitsSystemWindows(false);
-            WindowInsetsController ctl = w.getInsetsController();
+            WindowInsetsController ctl = null;
+            try {
+                ctl = w.getInsetsController();
+            } catch (Exception ignored) {
+            }
             if (ctl != null) {
                 int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
                         | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
                 ctl.setSystemBarsAppearance(night() ? 0 : mask, mask);
             }
-        } else {
-            View decor = w.getDecorView();
+        } else if (decor != null) {
             int flags = decor.getSystemUiVisibility();
             flags |= View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
             if (Build.VERSION.SDK_INT >= 21) flags |= View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
@@ -412,6 +425,8 @@ public class MainActivity extends Activity {
 
         setContentView(sc);
         applyInsets(sc);
+        // setContentView 로 DecorView 가 만들어진 뒤에야 시스템 바 모양을 안전하게 바꿀 수 있다.
+        styleWindow();
     }
 
     LinearLayout headerBlock() {
