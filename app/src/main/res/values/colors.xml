@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light palette. Every colour the app draws goes through these resources so values-night can
+     swap the whole palette for dark mode without touching Java code. -->
+<resources>
+    <color name="hb_bg">#FAF8F4</color>
+    <color name="hb_card">#FFFFFF</color>
+    <color name="hb_rest">#F4F2ED</color>
+    <color name="hb_ink">#27372F</color>
+    <color name="hb_muted">#707F76</color>
+    <color name="hb_green">#30845C</color>
+    <color name="hb_green_dark">#1F583E</color>
+    <color name="hb_green_soft">#E7F2EA</color>
+    <color name="hb_green_line">#C5E0CD</color>
+    <color name="hb_bar_bg">#E4ECE5</color>
+    <color name="hb_chip_bg">#F0F3EF</color>
+    <color name="hb_track">#F6F5F1</color>
+    <color name="hb_heat_full">#A8D6BA</color>
+    <color name="hb_heat_part">#E4F1E7</color>
+    <color name="hb_sat">#466E96</color>
+    <color name="hb_sun">#B86056</color>
+    <color name="hb_future_text">#B2BAB4</color>
+    <color name="hb_on_accent">#FFFFFF</color>
+
+    <!-- Home screen widget -->
+    <color name="hb_widget_bg">#FFFDF9</color>
+    <color name="hb_widget_stroke">#E2EDE5</color>
+    <color name="hb_widget_done">#E9F4EC</color>
+    <color name="hb_widget_text">#3E524A</color>
+    <color name="hb_widget_done_text">#8A9A92</color>
+    <color name="hb_widget_title">#26352F</color>
+    <color name="hb_widget_progress">#27845C</color>
+
+    <!-- Per-habit accent palette (preset 0 = 기본 초록) -->
+    <color name="hb_accent0">#30845C</color>
+    <color name="hb_accent1">#3B7DD8</color>
+    <color name="hb_accent2">#C0653A</color>
+    <color name="hb_accent3">#9B5DE5</color>
+    <color name="hb_accent4">#D04A6B</color>
+    <color name="hb_accent5">#0E9594</color>
+    <color name="hb_accent6">#B08900</color>
+    <color name="hb_accent7">#5C6B7A</color>
+</resources>

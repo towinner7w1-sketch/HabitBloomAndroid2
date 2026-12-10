@@ -13,12 +13,14 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.Calendar;
+import java.util.List;
 
 /**
- * Home screen widget: today's progress plus up to five tappable habits.
+ * Home screen widget: today's progress plus tappable habit rows.
  *
  * Toggling looks the habit up by uid, so it stays correct even when the list changed since the
- * widget was drawn.
+ * widget was drawn. Archived habits are hidden, count/timer habits show their progress, and the
+ * number of rows follows the height the widget was resized to.
  */
 public class HabitWidget extends AppWidgetProvider {
 
@@ -48,7 +50,7 @@ public class HabitWidget extends AppWidgetProvider {
             if (index >= 0 && index < all.length()) habit = all.optJSONObject(index);
         }
         if (habit != null) {
-            HabitStore.setDone(habit, HabitStore.today(), !HabitStore.done(habit, HabitStore.today()));
+            HabitStore.markDone(habit, HabitStore.today(), !HabitStore.done(habit, HabitStore.today()));
             HabitStore.save(c, all);
         }
         refresh(c);
@@ -68,18 +70,17 @@ public class HabitWidget extends AppWidgetProvider {
 
     static void updateWidget(Context c, AppWidgetManager manager, int widgetId) {
         JSONArray all = HabitStore.load(c);
+        List<JSONObject> shown = HabitStore.activeList(all);
         String today = HabitStore.today();
         Calendar now = Calendar.getInstance();
 
         int planned = 0;
         int donePlanned = 0;
-        for (int i = 0; i < all.length(); i++) {
-            JSONObject h = all.optJSONObject(i);
-            if (h == null) continue;
-            if (HabitStore.scheduled(h, now)) {
-                planned++;
-                if (HabitStore.done(h, today)) donePlanned++;
-            }
+        for (JSONObject h : shown) {
+            if (!HabitStore.scheduled(h, now)) continue;
+            if (HabitStore.skipped(h, today)) continue;
+            planned++;
+            if (HabitStore.done(h, today)) donePlanned++;
         }
         int pct = planned == 0 ? 0 : Math.round(donePlanned * 100f / planned);
 
@@ -88,19 +89,32 @@ public class HabitWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.widget_progress, pct + "% · " + donePlanned + "/" + planned);
         v.setProgressBar(R.id.widget_bar, 100, pct, false);
 
+        int rows = rowsToShow(manager, widgetId);
         for (int k = 0; k < ROWS.length; k++) {
-            if (k < all.length()) {
-                JSONObject h = all.optJSONObject(k);
+            if (k < shown.size() && k < rows) {
+                JSONObject h = shown.get(k);
                 boolean done = HabitStore.done(h, today);
                 boolean isPlanned = HabitStore.scheduled(h, now);
-                String label = (done ? "✓ " : "○ ") + h.optString("name");
-                if (!isPlanned) label = label + "  · 쉬는 날";
+                boolean skipped = HabitStore.skipped(h, today);
+
+                String mark = skipped ? "⊘ " : (done ? "✓ " : "○ ");
+                StringBuilder label = new StringBuilder(mark).append(h.optString("name"));
+                if (HabitStore.isCount(h)) {
+                    label.append("  ").append(HabitStore.progress(h, today))
+                            .append("/").append(HabitStore.targetOf(h));
+                } else if (HabitStore.isTimer(h)) {
+                    label.append("  ").append(HabitStore.progress(h, today) / 60)
+                            .append("/").append(HabitStore.timerMinutes(h)).append("분");
+                }
+                if (!isPlanned) label.append("  · 쉬는 날");
+                if (skipped) label.append("  · 면제");
 
                 v.setViewVisibility(ROWS[k], View.VISIBLE);
-                v.setTextViewText(ROWS[k], label);
-                v.setTextColor(ROWS[k], done ? 0xFF8A9A92 : 0xFF3E524A);
+                v.setTextViewText(ROWS[k], label.toString());
+                v.setTextColor(ROWS[k], color(c, done ? R.color.hb_widget_done_text
+                        : (skipped ? R.color.hb_widget_done_text : R.color.hb_widget_text)));
                 v.setInt(ROWS[k], "setBackgroundResource",
-                        done ? R.drawable.widget_row_done : R.drawable.widget_row);
+                        done || skipped ? R.drawable.widget_row_done : R.drawable.widget_row);
 
                 Intent toggle = new Intent(c, HabitWidget.class);
                 toggle.setAction(ACTION_TOGGLE);
@@ -114,11 +128,13 @@ public class HabitWidget extends AppWidgetProvider {
             }
         }
 
-        if (all.length() == 0) {
+        if (shown.isEmpty()) {
             // 예전 버그: w0가 GONE이 된 뒤 텍스트만 넣어 안내 문구가 보이지 않았다.
             v.setViewVisibility(R.id.w0, View.VISIBLE);
-            v.setTextViewText(R.id.w0, "앱을 열어 첫 습관을 추가하세요  ✚");
-            v.setTextColor(R.id.w0, 0xFF27845C);
+            v.setTextViewText(R.id.w0, all.length() == 0
+                    ? "앱을 열어 첫 습관을 추가하세요  ✚"
+                    : "모든 습관이 보관함에 있어요  ✚");
+            v.setTextColor(R.id.w0, color(c, R.color.hb_widget_progress));
             v.setInt(R.id.w0, "setBackgroundResource", R.drawable.widget_row_done);
         }
 
@@ -133,5 +149,31 @@ public class HabitWidget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.widget_footer, openApp);
 
         manager.updateAppWidget(widgetId, v);
+    }
+
+    /** 텍스트가 잘리지 않도록 위젯이 실제로 차지한 높이(dp)에 맞춰 표시 행 수를 정한다. */
+    static int rowsToShow(AppWidgetManager manager, int widgetId) {
+        int heightDp = 150;
+        try {
+            Bundle options = manager.getAppWidgetOptions(widgetId);
+            if (options != null) {
+                int h = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+                if (h > 0) heightDp = h;
+            }
+        } catch (Exception ignored) {
+        }
+        // 헤더 + 진행 바 + 푸터 + 여백이 약 80dp, 한 행이 약 32dp.
+        int rows = (heightDp - 80) / 32;
+        if (rows < 1) rows = 1;
+        if (rows > ROWS.length) rows = ROWS.length;
+        return rows;
+    }
+
+    static int color(Context c, int resId) {
+        try {
+            return c.getResources().getColor(resId);
+        } catch (Exception e) {
+            return 0xFF3E524A;
+        }
     }
 }
